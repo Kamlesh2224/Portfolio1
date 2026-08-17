@@ -1,8 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ========== MONOCHROME COLOR PALETTE ========== */
+  /* Deep Matte Black - Primary Background */
+  --color-bg-primary: #000000;
+  
+  /* Dark Slate/Charcoal - Secondary Elements & Shutters */
+  --color-bg-secondary: #0F1115;
+  
+  /* Crisp Silver/Slate Off-White - Text & Active Elements */
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #E2E8F0;
+  
+  /* Muted Dark Grays - Subtle Accents & Borders */
+  --color-accent-dark: #16181D;
+  --color-accent-muted: #475569;
+  
+  /* Legacy Support (mapped to new palette) */
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+}
+
+/* ========== RESPONSIVE DESIGN SYSTEM ========== */
+:root {
+  /* Spacing scale */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem;    /* 16px */
+  --space-5: 1.5rem;  /* 24px */
+  --space-6: 2rem;    /* 32px */
+
+  /* Responsive typography using clamp(min, ideal, max) */
+  --fs-hero: clamp(1.75rem, 3.5vw + 1rem, 3.75rem);
+  --fs-h1: clamp(1.5rem, 2.8vw + 0.8rem, 3rem);
+  --fs-base: clamp(0.9rem, 0.9vw + 0.4rem, 1.05rem);
+
+  /* Container width tokens */
+  --container-max: 1280px;
 }
 
 @theme inline {
@@ -12,15 +47,69 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Force dark mode for entire application */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--color-bg-primary);
+    --foreground: var(--color-text-primary);
   }
 }
 
+html {
+  color-scheme: dark;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+/* Container utility to center content and avoid overflow */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+/* Accessible focus styles */
+:where(:focus-visible) {
+  outline: 3px solid #7FDBA4; /* high contrast accent */
+  outline-offset: 2px;
+}
+
+/* Minimum touch target size for interactive elements */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
+}
+
+/* Reduced motion: simplify/disable animations */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .gpu-accelerated {
+    will-change: auto;
+    transform: none;
+  }
+}
+
+/* ========== SMOOTH SCROLL BEHAVIOR ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========== HARDWARE-ACCELERATED ANIMATIONS ========== */
+.gpu-accelerated {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }

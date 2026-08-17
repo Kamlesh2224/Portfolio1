@@ -25,9 +25,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      {/* Set dark color scheme for OS-level rendering optimization */}
+      <meta name="color-scheme" content="dark" />
+      <body className="min-h-full flex flex-col bg-black text-slate-100 overflow-x-hidden">
+        <a href="#home" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:bg-zinc-900 focus:text-white focus:px-3 focus:py-2 rounded-md">Skip to content</a>
+        {children}
+      </body>
     </html>
   );
 }
